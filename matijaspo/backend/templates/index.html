@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>MatijaSpo</title>
+
+<link
+rel="stylesheet"
+href="/static/css/style.css"
+>
+
+</head>
+
+<body>
+
+<div class="bg-animation"></div>
+
+<div class="notification" id="notification">
+Song added to queue
+</div>
+
+<div class="visualizer">
+
+<div class="bar"></div>
+<div class="bar"></div>
+<div class="bar"></div>
+<div class="bar"></div>
+<div class="bar"></div>
+
+</div>
+
+<div class="app">
+
+<!-- SIDEBAR -->
+
+<div class="sidebar" id="sidebar">
+
+<div class="logo">
+MatijaSpo
+</div>
+
+<button
+class="toggle-btn"
+onclick="toggleSidebar()"
+>
+☰ Collapse
+</button>
+
+<a class="nav-link" href="/">
+🏠 Home
+</a>
+
+<a class="nav-link" href="/liked">
+❤️ Liked
+</a>
+
+<a class="nav-link" href="/songs">
+🎵 Songs
+</a>
+
+<a class="nav-link" href="/upload">
+⬆ Upload
+</a>
+
+<a class="nav-link" href="/history">
+🕒 History
+</a>
+
+<a class="nav-link" href="/profile">
+👤 Profile
+</a>
+
+<a class="nav-link" href="/logout">
+🚪 Logout
+</a>
+
+</div>
+
+<!-- MAIN -->
+
+<div class="main">
+
+<div class="topbar">
+
+<div>
+
+<h1 class="page-title">
+Welcome {{ username }}
+</h1>
+
+</div>
+
+<input
+class="search"
+placeholder="Search music..."
+id="searchInput"
+>
+
+</div>
+
+<div class="hero">
+
+<h1>
+Realtime Streaming
+</h1>
+
+<p>
+Next generation Spotify clone with
+AI recommendations, live chat,
+shared sessions and realtime music.
+</p>
+
+</div>
+
+<h2 style="margin-bottom:25px;">
+AI Recommended
+</h2>
+
+<div class="song-grid">
+
+{% for song in songs %}
+
+<div class="song-card">
+
+<a href="/song/{{ song.id }}">
+
+<img
+class="song-cover"
+src="/static/uploads/{{ song.cover }}"
+>
+
+</a>
+
+<div class="song-info">
+
+<div class="song-title">
+{{ song.title }}
+</div>
+
+<div class="song-artist">
+{{ song.artist }}
+</div>
+
+<div class="song-buttons">
+
+<button
+class="btn play-btn"
+onclick="playSong(
+'/static/uploads/{{ song.filename }}',
+'{{ song.title }}',
+'{{ song.artist }}',
+'/static/uploads/{{ song.cover }}'
+)"
+>
+▶ Play
+</button>
+
+<a href="/like/{{ song.id }}">
+
+<button class="btn secondary-btn">
+❤️
+</button>
+
+</a>
+
+<button
+class="btn secondary-btn"
+onclick="addToQueue(
+'{{ song.title }}'
+)"
+>
+➕ Queue
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+</div>
+
+<!-- FRIENDS -->
+
+<div class="friends">
+
+<h2 style="margin-bottom:20px;">
+Friends Online
+</h2>
+
+<div class="friend">
+
+<img src="https://i.pravatar.cc/100?img=5">
+
+<div>
+
+<div>Alex</div>
+
+<small>
+Listening to Drake
+</small>
+
+</div>
+
+<div class="online-dot"></div>
+
+</div>
+
+<div class="friend">
+
+<img src="https://i.pravatar.cc/100?img=10">
+
+<div>
+
+<div>Emma</div>
+
+<small>
+Online now
+</small>
+
+</div>
+
+<div class="online-dot"></div>
+
+</div>
+
+</div>
+
+<!-- QUEUE -->
+
+<div class="queue">
+
+<h2 style="margin-bottom:20px;">
+Queue
+</h2>
+
+<div id="queueList">
+
+<div class="queue-song">
+No songs queued
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- PLAYER -->
+
+<div
+class="player"
+ondblclick="fullscreenLyrics()"
+>
+
+<div class="player-left">
+
+<img
+id="playerCover"
+class="player-cover"
+src="https://via.placeholder.com/70"
+>
+
+<div>
+
+<div id="playerTitle">
+No song selected
+</div>
+
+<div id="playerArtist">
+---
+</div>
+
+</div>
+
+</div>
+
+<div>
+
+<div class="controls">
+
+<button
+class="control-btn"
+onclick="prevSong()"
+>
+⏮
+</button>
+
+<button
+class="control-btn"
+onclick="togglePlay()"
+>
+▶
+</button>
+
+<button
+class="control-btn"
+onclick="nextSong()"
+>
+⏭
+</button>
+
+<button
+class="control-btn"
+onclick="shuffleSongs()"
+>
+🔀
+</button>
+
+<button
+class="control-btn"
+onclick="repeatSong()"
+>
+🔁
+</button>
+
+</div>
+
+<br>
+
+<input
+type="range"
+class="progress"
+id="progressBar"
+>
+
+</div>
+
+<div>
+
+🔊
+
+<input
+type="range"
+min="0"
+max="1"
+step="0.01"
+value="1"
+id="volumeSlider"
+>
+
+</div>
+
+</div>
+
+<!-- CHAT -->
+
+<div
+class="chat-box"
+id="chatBox"
+draggable="true"
+>
+
+<div class="chat-header">
+Realtime Chat
+</div>
+
+<div
+class="chat-messages"
+id="chatMessages"
+>
+</div>
+
+<div class="chat-input">
+
+<input
+id="chatInput"
+placeholder="Type..."
+>
+
+<button onclick="sendChat()">
+Send
+</button>
+
+</div>
+
+</div>
+
+<audio id="audio"></audio>
+
+<script>
+
+let audio =
+document.getElementById("audio")
+
+let queue = []
+
+let currentIndex = 0
+
+const socket =
+new WebSocket(
+"ws://127.0.0.1:8000/ws/chat"
+)
+
+socket.onmessage = function(event){
+
+let div =
+document.createElement("div")
+
+div.innerText =
+event.data
+
+document.getElementById(
+"chatMessages"
+).appendChild(div)
+
+}
+
+function sendChat(){
+
+let input =
+document.getElementById(
+"chatInput"
+)
+
+socket.send(input.value)
+
+input.value = ""
+
+}
+
+function toggleSidebar(){
+
+document.getElementById(
+"sidebar"
+).classList.toggle(
+"collapsed"
+)
+
+}
+
+function showNotification(text){
+
+let n =
+document.getElementById(
+"notification"
+)
+
+n.innerText = text
+
+n.classList.add("show")
+
+setTimeout(() => {
+
+n.classList.remove("show")
+
+},3000)
+
+}
+
+function playSong(
+file,
+title,
+artist,
+cover
+){
+
+audio.src = file
+
+audio.play()
+
+document.getElementById(
+"playerTitle"
+).innerText = title
+
+document.getElementById(
+"playerArtist"
+).innerText = artist
+
+document.getElementById(
+"playerCover"
+).src = cover
+
+showNotification(
+"Now playing " + title
+)
+
+}
+
+function togglePlay(){
+
+if(audio.paused){
+
+audio.play()
+
+}else{
+
+audio.pause()
+
+}
+
+}
+
+function nextSong(){
+
+if(queue.length === 0) return
+
+currentIndex++
+
+if(currentIndex >= queue.length){
+
+currentIndex = 0
+
+}
+
+}
+
+function prevSong(){
+
+if(queue.length === 0) return
+
+currentIndex--
+
+if(currentIndex < 0){
+
+currentIndex = queue.length - 1
+
+}
+
+}
+
+function shuffleSongs(){
+
+queue.sort(() => Math.random() - 0.5)
+
+showNotification(
+"Queue shuffled"
+)
+
+}
+
+function repeatSong(){
+
+audio.loop = !audio.loop
+
+showNotification(
+"Repeat toggled"
+)
+
+}
+
+function addToQueue(song){
+
+queue.push(song)
+
+renderQueue()
+
+showNotification(
+"Added to queue"
+)
+
+}
+
+function renderQueue(){
+
+let q =
+document.getElementById(
+"queueList"
+)
+
+q.innerHTML = ""
+
+queue.forEach(song => {
+
+q.innerHTML += `
+
+<div class="queue-song">
+
+${song}
+
+</div>
+
+`
+
+})
+
+}
+
+function fullscreenLyrics(){
+
+if(document.fullscreenElement){
+
+document.exitFullscreen()
+
+}else{
+
+document.documentElement
+.requestFullscreen()
+
+}
+
+}
+
+document.getElementById(
+"volumeSlider"
+).addEventListener(
+"input",
+function(){
+
+audio.volume = this.value
+
+}
+)
+
+audio.addEventListener(
+"timeupdate",
+function(){
+
+document.getElementById(
+"progressBar"
+).value =
+
+(audio.currentTime
+/
+audio.duration)
+* 100
+
+}
+)
+
+document.getElementById(
+"searchInput"
+).addEventListener(
+"keyup",
+function(){
+
+let value =
+this.value.toLowerCase()
+
+let cards =
+document.querySelectorAll(
+".song-card"
+)
+
+cards.forEach(card => {
+
+if(
+card.innerText
+.toLowerCase()
+.includes(value)
+){
+
+card.style.display =
+"block"
+
+}else{
+
+card.style.display =
+"none"
+
+}
+
+})
+
+}
+)
+
+</script>
+
+</body>
+</html>
+
+<link rel="icon" type="image/png" href="/static/favicon.png">

@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Songs</title>
+
+<link
+rel="stylesheet"
+href="/static/css/style.css"
+>
+
+</head>
+
+<body>
+
+<div class="bg-animation"></div>
+
+<div class="app">
+
+<!-- SIDEBAR -->
+
+<div class="sidebar">
+
+<div class="logo">
+MatijaSpo
+</div>
+
+<a class="nav-link" href="/">
+🏠 Home
+</a>
+
+<a class="nav-link" href="/songs">
+🎵 Songs
+</a>
+
+<a class="nav-link" href="/upload">
+⬆ Upload
+</a>
+
+<a class="nav-link" href="/liked">
+❤️ Liked
+</a>
+
+<a class="nav-link" href="/history">
+🕒 History
+</a>
+
+<a class="nav-link" href="/profile">
+👤 Profile
+</a>
+
+<a class="nav-link" href="/logout">
+🚪 Logout
+</a>
+
+</div>
+
+<!-- MAIN -->
+
+<div class="main">
+
+<div class="topbar">
+
+<h1 class="page-title">
+All Songs
+</h1>
+
+<input
+class="search"
+placeholder="Search songs..."
+id="searchInput"
+>
+
+</div>
+
+<div class="hero">
+
+<h1>
+🎵 Music Library
+</h1>
+
+<p>
+Browse all uploaded songs.
+</p>
+
+</div>
+
+<div class="song-grid">
+
+{% for song in songs %}
+
+<div class="song-card">
+
+<a href="/song/{{ song.id }}">
+
+<img
+class="song-cover"
+src="/static/uploads/{{ song.cover }}"
+>
+
+</a>
+
+<div class="song-info">
+
+<div class="song-title">
+{{ song.title }}
+</div>
+
+<div class="song-artist">
+{{ song.artist }}
+</div>
+
+<div class="song-buttons">
+
+<a href="/song/{{ song.id }}">
+
+<button class="btn play-btn">
+Open
+</button>
+
+</a>
+
+<a href="/like/{{ song.id }}">
+
+<button class="btn secondary-btn">
+❤️
+</button>
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+</div>
+
+<!-- QUEUE -->
+
+<div class="queue">
+
+<h2 style="margin-bottom:20px;">
+Queue
+</h2>
+
+<div class="queue-song">
+Music queue
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+document.getElementById(
+"searchInput"
+).addEventListener(
+"keyup",
+function(){
+
+let value =
+this.value.toLowerCase()
+
+let cards =
+document.querySelectorAll(
+".song-card"
+)
+
+cards.forEach(card => {
+
+if(
+card.innerText
+.toLowerCase()
+.includes(value)
+){
+
+card.style.display =
+"block"
+
+}else{
+
+card.style.display =
+"none"
+
+}
+
+})
+
+}
+)
+
+</script>
+
+</body>
+</html>

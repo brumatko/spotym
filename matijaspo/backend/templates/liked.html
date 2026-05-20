@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Liked Songs</title>
+
+<link
+rel="stylesheet"
+href="/static/css/style.css"
+>
+
+</head>
+
+<body>
+
+<div class="bg-animation"></div>
+
+<div class="app">
+
+<!-- SIDEBAR -->
+
+<div class="sidebar">
+
+<div class="logo">
+MatijaSpo
+</div>
+
+<a class="nav-link" href="/">
+🏠 Home
+</a>
+
+<a class="nav-link" href="/liked">
+❤️ Liked
+</a>
+
+<a class="nav-link" href="/history">
+🕒 History
+</a>
+
+<a class="nav-link" href="/profile">
+👤 Profile
+</a>
+
+<a class="nav-link" href="/logout">
+🚪 Logout
+</a>
+
+</div>
+
+<!-- MAIN -->
+
+<div class="main">
+
+<div class="topbar">
+
+<h1 class="page-title">
+Liked Songs
+</h1>
+
+<input
+class="search"
+placeholder="Search liked songs..."
+>
+
+</div>
+
+<div class="hero">
+
+<h1>
+❤️ Your Favorites
+</h1>
+
+<p>
+All your liked songs in one place.
+</p>
+
+</div>
+
+<div class="song-grid">
+
+{% for song in songs %}
+
+<div class="song-card">
+
+<a href="/song/{{ song.id }}">
+
+<img
+class="song-cover"
+src="/static/uploads/{{ song.cover }}"
+>
+
+</a>
+
+<div class="song-info">
+
+<div class="song-title">
+{{ song.title }}
+</div>
+
+<div class="song-artist">
+{{ song.artist }}
+</div>
+
+<div class="song-buttons">
+
+<button class="btn play-btn">
+▶ Play
+</button>
+
+<a href="/like/{{ song.id }}">
+
+<button class="btn secondary-btn">
+💔 Unlike
+</button>
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+</div>
+
+<!-- QUEUE -->
+
+<div class="queue">
+
+<h2 style="margin-bottom:20px;">
+Queue
+</h2>
+
+<div class="queue-song">
+Liked playlist queue
+</div>
+
+</div>
+
+</div>
+
+</body>
+</html>

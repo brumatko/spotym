@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Profile</title>
+
+<link
+rel="stylesheet"
+href="/static/css/style.css"
+>
+
+</head>
+
+<body>
+
+<div class="bg-animation"></div>
+
+<div class="app">
+
+<!-- SIDEBAR -->
+
+<div class="sidebar">
+
+<div class="logo">
+MatijaSpo
+</div>
+
+<a class="nav-link" href="/">
+🏠 Home
+</a>
+
+<a class="nav-link" href="/songs">
+🎵 Songs
+</a>
+
+<a class="nav-link" href="/upload">
+⬆ Upload
+</a>
+
+<a class="nav-link" href="/liked">
+❤️ Liked
+</a>
+
+<a class="nav-link" href="/history">
+🕒 History
+</a>
+
+<a class="nav-link active" href="/profile">
+👤 Profile
+</a>
+
+<a class="nav-link" href="/logout">
+🚪 Logout
+</a>
+
+</div>
+
+<!-- MAIN -->
+
+<div class="main">
+
+<div class="profile-header">
+
+<div class="profile-avatar-wrap">
+
+<img
+class="profile-avatar"
+src="/static/default-avatar.png"
+>
+
+</div>
+
+<div>
+
+<h1 class="profile-name">
+{{ user.username }}
+</h1>
+
+<p class="profile-subtitle">
+Premium Music User
+</p>
+
+<div class="profile-stats">
+
+<div class="stat-card">
+<h2>24</h2>
+<p>Playlists</p>
+</div>
+
+<div class="stat-card">
+<h2>182</h2>
+<p>Liked Songs</p>
+</div>
+
+<div class="stat-card">
+<h2>53</h2>
+<p>Friends</p>
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- PROFILE CONTENT -->
+
+<div class="profile-grid">
+
+<!-- LEFT -->
+
+<div class="glass-card">
+
+<h2 class="section-title">
+Recently Played
+</h2>
+
+<div class="mini-song">
+
+<img
+src="/static/default-cover.jpg"
+class="mini-cover"
+>
+
+<div>
+
+<div class="mini-title">
+Night Drive
+</div>
+
+<div class="mini-artist">
+Synthwave
+</div>
+
+</div>
+
+</div>
+
+<div class="mini-song">
+
+<img
+src="/static/default-cover.jpg"
+class="mini-cover"
+>
+
+<div>
+
+<div class="mini-title">
+Dreamscape
+</div>
+
+<div class="mini-artist">
+Electronic
+</div>
+
+</div>
+
+</div>
+
+<div class="mini-song">
+
+<img
+src="/static/default-cover.jpg"
+class="mini-cover"
+>
+
+<div>
+
+<div class="mini-title">
+Cyber Lights
+</div>
+
+<div class="mini-artist">
+Retrowave
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- RIGHT -->
+
+<div class="glass-card">
+
+<h2 class="section-title">
+Account Settings
+</h2>
+
+<form
+style="
+display:flex;
+flex-direction:column;
+gap:20px;
+"
+>
+
+<input
+class="search"
+placeholder="Change username"
+>
+
+<input
+class="search"
+placeholder="New password"
+type="password"
+>
+
+<button
+class="btn play-btn"
+type="submit"
+>
+Save Changes
+</button>
+
+</form>
+
+</div>
+
+</div>
+
+<!-- FRIENDS -->
+
+<div class="glass-card">
+
+<h2 class="section-title">
+Online Friends
+</h2>
+
+<div class="friends-list">
+
+<div class="friend">
+
+<div class="online-dot"></div>
+
+<img
+src="/static/default-avatar.png"
+class="friend-avatar"
+>
+
+<div>
+<div class="friend-name">
+Alex
+</div>
+
+<div class="friend-status">
+Listening to Night Drive
+</div>
+</div>
+
+</div>
+
+<div class="friend">
+
+<div class="online-dot"></div>
+
+<img
+src="/static/default-avatar.png"
+class="friend-avatar"
+>
+
+<div>
+<div class="friend-name">
+Luka
+</div>
+
+<div class="friend-status">
+Online now
+</div>
+</div>
+
+</div>
+
+<div class="friend">
+
+<div class="online-dot"></div>
+
+<img
+src="/static/default-avatar.png"
+class="friend-avatar"
+>
+
+<div>
+<div class="friend-name">
+Eva
+</div>
+
+<div class="friend-status">
+Listening to Synthwave Mix
+</div>
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- PLAYER -->
+
+<div class="player">
+
+<div class="player-left">
+
+<img
+src="/static/default-cover.jpg"
+class="player-cover"
+>
+
+<div>
+
+<div class="player-song">
+No song selected
+</div>
+
+<div class="player-artist">
+---
+</div>
+
+</div>
+
+</div>
+
+<div class="player-center">
+
+<button class="control-btn">
+⏮
+</button>
+
+<button class="play-main">
+▶
+</button>
+
+<button class="control-btn">
+⏭
+</button>
+
+</div>
+
+<div class="player-right">
+
+<input
+type="range"
+min="0"
+max="100"
+value="70"
+class="volume-slider"
+>
+
+</div>
+
+</div>
+
+</body>
+</html>

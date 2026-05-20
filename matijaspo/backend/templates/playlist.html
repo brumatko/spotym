@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>{{ playlist.name }}</title>
+
+    <link
+        rel="stylesheet"
+        href="/static/css/style.css"
+    >
+
+</head>
+
+<body>
+
+<div class="main-page">
+
+    <h1>
+
+        {{ playlist.name }}
+
+    </h1>
+
+    <a href="/">
+
+        ← Back Home
+
+    </a>
+
+    <div class="songs-grid">
+
+        {% for song in songs %}
+
+        <div class="song-card">
+
+            <img
+                src="/static/covers/{{ song.cover }}"
+                class="cover"
+            >
+
+            <h3>
+
+                {{ song.title }}
+
+            </h3>
+
+            <p>
+
+                {{ song.artist }}
+
+            </p>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+</body>
+
+</html>

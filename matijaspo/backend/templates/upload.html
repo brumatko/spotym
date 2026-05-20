@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Upload Song</title>
+
+<link
+rel="stylesheet"
+href="/static/css/style.css"
+>
+
+</head>
+
+<body>
+
+<div class="bg-animation"></div>
+
+<div class="app">
+
+<!-- SIDEBAR -->
+
+<div class="sidebar">
+
+<div class="logo">
+MatijaSpo
+</div>
+
+<a class="nav-link" href="/">
+🏠 Home
+</a>
+
+<a class="nav-link" href="/songs">
+🎵 Songs
+</a>
+
+<a class="nav-link" href="/upload">
+⬆ Upload
+</a>
+
+<a class="nav-link" href="/liked">
+❤️ Liked
+</a>
+
+<a class="nav-link" href="/history">
+🕒 History
+</a>
+
+<a class="nav-link" href="/profile">
+👤 Profile
+</a>
+
+</div>
+
+<!-- MAIN -->
+
+<div class="main">
+
+<div class="hero">
+
+<h1>
+⬆ Upload Music
+</h1>
+
+<p>
+Upload songs to your music platform.
+</p>
+
+</div>
+
+<form
+action="/upload-song"
+method="POST"
+enctype="multipart/form-data"
+style="
+max-width:700px;
+display:flex;
+flex-direction:column;
+gap:20px;
+"
+>
+
+<input
+name="title"
+placeholder="Song title"
+class="search"
+required
+>
+
+<input
+name="artist"
+placeholder="Artist"
+class="search"
+required
+>
+
+<input
+name="duration"
+placeholder="Duration (example 3:24)"
+class="search"
+required
+>
+
+<div
+style="
+background:rgba(255,255,255,0.05);
+padding:25px;
+border-radius:25px;
+"
+>
+
+<h2 style="margin-bottom:15px;">
+Upload MP3
+</h2>
+
+<input
+type="file"
+name="audio"
+accept=".mp3"
+required
+>
+
+</div>
+
+<div
+style="
+background:rgba(255,255,255,0.05);
+padding:25px;
+border-radius:25px;
+"
+>
+
+<h2 style="margin-bottom:15px;">
+Upload Cover
+</h2>
+
+<input
+type="file"
+name="cover"
+accept="image/*"
+required
+>
+
+</div>
+
+<button
+class="btn play-btn"
+style="
+padding:18px;
+font-size:20px;
+"
+>
+UPLOAD SONG
+</button>
+
+</form>
+
+</div>
+
+</div>
+
+</body>
+</html>

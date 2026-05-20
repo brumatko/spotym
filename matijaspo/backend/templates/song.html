@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>{{ song.title }}</title>
+
+<link
+rel="stylesheet"
+href="/static/css/style.css"
+>
+
+</head>
+
+<body>
+
+<div class="bg-animation"></div>
+
+<div class="app">
+
+<!-- SIDEBAR -->
+
+<div class="sidebar">
+
+<div class="logo">
+MatijaSpo
+</div>
+
+<a class="nav-link" href="/">
+🏠 Home
+</a>
+
+<a class="nav-link" href="/liked">
+❤️ Liked
+</a>
+
+<a class="nav-link" href="/history">
+🕒 History
+</a>
+
+<a class="nav-link" href="/profile">
+👤 Profile
+</a>
+
+<a class="nav-link" href="/logout">
+🚪 Logout
+</a>
+
+</div>
+
+<!-- MAIN -->
+
+<div class="main">
+
+<div
+style="
+display:flex;
+gap:40px;
+align-items:center;
+margin-bottom:50px;
+"
+>
+
+<img
+src="/static/uploads/{{ song.cover }}"
+style="
+width:340px;
+height:340px;
+object-fit:cover;
+border-radius:35px;
+box-shadow:0 0 50px rgba(0,140,255,0.35);
+"
+>
+
+<div>
+
+<h1
+style="
+font-size:72px;
+margin-bottom:15px;
+"
+>
+{{ song.title }}
+</h1>
+
+<h2
+style="
+color:#aaa;
+margin-bottom:20px;
+"
+>
+{{ song.artist }}
+</h2>
+
+<p
+style="
+margin-bottom:25px;
+font-size:18px;
+"
+>
+Duration: {{ song.duration }}
+</p>
+
+<div
+style="
+display:flex;
+gap:15px;
+"
+>
+
+<button
+class="btn play-btn"
+style="
+font-size:20px;
+padding:16px 28px;
+"
+>
+▶ Play
+</button>
+
+<a href="/like/{{ song.id }}">
+
+<button
+class="btn secondary-btn"
+style="
+font-size:20px;
+padding:16px 28px;
+"
+>
+❤️ Like
+</button>
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- LYRICS -->
+
+<div class="hero">
+
+<h1>
+Lyrics
+</h1>
+
+<p style="line-height:2;">
+
+This is where synchronized lyrics
+will appear in future updates.
+
+Realtime lyrics system coming soon.
+
+</p>
+
+</div>
+
+<!-- RECOMMENDATIONS -->
+
+<h1
+style="
+margin-bottom:25px;
+"
+>
+Recommended Songs
+</h1>
+
+<div class="song-grid">
+
+{% for s in songs %}
+
+<div class="song-card">
+
+<a href="/song/{{ s.id }}">
+
+<img
+class="song-cover"
+src="/static/uploads/{{ s.cover }}"
+>
+
+</a>
+
+<div class="song-info">
+
+<div class="song-title">
+{{ s.title }}
+</div>
+
+<div class="song-artist">
+{{ s.artist }}
+</div>
+
+<div class="song-buttons">
+
+<a href="/song/{{ s.id }}">
+
+<button class="btn play-btn">
+Open
+</button>
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+</div>
+
+<!-- QUEUE -->
+
+<div class="queue">
+
+<h2 style="margin-bottom:20px;">
+Song Queue
+</h2>
+
+<div class="queue-song">
+{{ song.title }}
+</div>
+
+</div>
+
+</div>
+
+</body>
+</html>
